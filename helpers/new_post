@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+
+# Usage: ./helpers/new_post <magazine_id> <date_YYYY-MM-DD> <pdf_path>
+# Example: ./helpers/new_post 012 2027-01-05 revistas/la_esquina_012.pdf
+
+if [ "$#" -ne 3 ]; then
+    echo "Usage: $0 <magazine_id> <date_YYYY-MM-DD> <pdf_path>"
+    exit 1
+fi
+
+MAG_ID=$1
+DATE=$2
+PDF_PATH=$3
+
+# 1. Prepare filenames
+POST_FILENAME="_posts/${DATE}-la-esquina-${MAG_ID}.md"
+DATE_NO_HYPHENS=$(echo "$DATE" | tr -d '-')
+IMAGE_BASE="la_esquina_${MAG_ID}_${DATE_NO_HYPHENS}"
+IMAGE_NAME="${IMAGE_BASE}.png"
+TARGET_PDF_NAME="la_esquina_${MAG_ID}_${DATE_NO_HYPHENS}.pdf"
+
+# 2. Copy and rename the PDF to revistas/
+mkdir -p revistas
+cp "$PDF_PATH" "revistas/$TARGET_PDF_NAME"
+
+# 3. Extract content from page 2
+pdftotext -f 2 -l 2 "$PDF_PATH" "$POST_FILENAME.tmp"
+
+# 4. Generate cover image from page 1
+pdftoppm -f 1 -l 1 -png "$PDF_PATH" "images/${IMAGE_BASE}"
+
+# Find the file that was actually created and rename it
+ACTUAL_IMAGE=$(ls images/${IMAGE_BASE}*.png | sort -V | head -n 1)
+if [ -f "$ACTUAL_IMAGE" ]; then
+    mv "$ACTUAL_IMAGE" "images/$IMAGE_NAME"
+fi
+
+# 5. Create the Markdown post
+{
+    echo "---"
+    echo "layout: post"
+    echo "title: \"La esquina #$MAG_ID\""
+    echo "date: $DATE 00:00:00 +0000"
+    echo "categories: revista"
+    echo "---"
+    echo ""
+    echo "Contenidos de este número:"
+    echo ""
+    # Extract content, remove page numbers (e.g., " p3"), and format as bullet points
+    # Added filters to remove lines that are just numbers or empty after processing
+    grep -v "Tabla de contenido" "$POST_FILENAME.tmp" | \
+    sed 's/ p[0-9]*//g' | \
+    grep -v '^$' | \
+    sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | \
+    grep -v '^[0-9]*$' | \
+    sed 's/^/  * /' | \
+    sed 's#Contacto y suscripción#\[Contacto\](mailto:esquinago.revista@gmail.com) y \[suscripción\](/subscription/)#'
+    echo ""
+    echo "Puedes acceder a la revista en PDF pulsando en la portada."
+    echo ""
+    # Use the correct basename for the PDF link and ensure image path is correct
+    echo "[![la esquina #$MAG_ID]({% link /images/$IMAGE_NAME %})]({% link /revistas/$TARGET_PDF_NAME %})"
+    echo ""
+} > "$POST_FILENAME"
+
+# 6. Cleanup
+rm "$POST_FILENAME.tmp"
+
+echo "Created $POST_FILENAME, image images/$IMAGE_NAME, and moved PDF to revistas/$TARGET_PDF_NAME"
