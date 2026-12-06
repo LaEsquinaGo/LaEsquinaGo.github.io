@@ -3,23 +3,15 @@ permalink: /404.html
 layout: default
 ---
 
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Página no encontrada :(</strong></p>
-  <p>La página que buscas no existe, haz tenuki.</p>
+<div class="wrapper">
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="not-found-stones" aria-hidden="true">
+      <span class="stone-dot stone-dot-black"></span>
+      <span class="stone-dot stone-dot-white"></span>
+    </div>
+    <p class="not-found-code">404</p>
+    <h1 id="not-found-title" class="not-found-title">Página no encontrada</h1>
+    <p class="not-found-copy">La página que buscas no existe, haz <em>tenuki</em>.</p>
+    <a class="btn btn-primary" href="{{ "/" | relative_url }}">Volver al tablero</a>
+  </section>
 </div>

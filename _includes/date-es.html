@@ -1,0 +1,20 @@
+{%- assign m = include.date | date: "%-m" -%}
+{%- case m -%}
+  {%- when '1' -%}{%- assign mes = 'enero' -%}{%- assign mes_corto = 'ene' -%}
+  {%- when '2' -%}{%- assign mes = 'febrero' -%}{%- assign mes_corto = 'feb' -%}
+  {%- when '3' -%}{%- assign mes = 'marzo' -%}{%- assign mes_corto = 'mar' -%}
+  {%- when '4' -%}{%- assign mes = 'abril' -%}{%- assign mes_corto = 'abr' -%}
+  {%- when '5' -%}{%- assign mes = 'mayo' -%}{%- assign mes_corto = 'may' -%}
+  {%- when '6' -%}{%- assign mes = 'junio' -%}{%- assign mes_corto = 'jun' -%}
+  {%- when '7' -%}{%- assign mes = 'julio' -%}{%- assign mes_corto = 'jul' -%}
+  {%- when '8' -%}{%- assign mes = 'agosto' -%}{%- assign mes_corto = 'ago' -%}
+  {%- when '9' -%}{%- assign mes = 'septiembre' -%}{%- assign mes_corto = 'sep' -%}
+  {%- when '10' -%}{%- assign mes = 'octubre' -%}{%- assign mes_corto = 'oct' -%}
+  {%- when '11' -%}{%- assign mes = 'noviembre' -%}{%- assign mes_corto = 'nov' -%}
+  {%- when '12' -%}{%- assign mes = 'diciembre' -%}{%- assign mes_corto = 'dic' -%}
+{%- endcase -%}
+{%- if include.short -%}
+  {{ include.date | date: "%-d" }} {{ mes_corto }} {{ include.date | date: "%Y" }}
+{%- else -%}
+  {{ include.date | date: "%-d" }} de {{ mes }} de {{ include.date | date: "%Y" }}
+{%- endif -%}

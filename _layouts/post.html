@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{%- assign post_pdf = "" -%}
+{%- if page.content contains 'href="' and page.content contains '.pdf"' -%}
+  {%- assign href_parts = page.content | split: 'href="' -%}
+  {%- for part in href_parts offset: 1 -%}
+    {%- assign candidate = part | split: '"' | first -%}
+    {%- if candidate contains '.pdf' -%}
+      {%- assign post_pdf = candidate -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+<div class="wrapper">
+  <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="{{ "/" | relative_url }}"><span aria-hidden="true">←</span> Todas las ediciones</a>
+    </nav>
+
+    <header class="post-header">
+      <div class="issue-meta">
+        <span class="stone-dot stone-dot-black" aria-hidden="true"></span>
+        {%- if page.categories.size > 0 -%}
+          <span class="badge-new">{{ page.categories | first | capitalize }}</span>
+        {%- endif -%}
+        <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+          {%- include date-es.html date=page.date -%}
+        </time>
+        {%- if page.author -%}
+          · <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
+        {%- endif -%}
+      </div>
+
+      <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+
+      {%- if post_pdf != "" -%}
+        <div class="post-header-actions">
+          <a class="btn btn-primary" href="{{ post_pdf }}">Descargar revista en PDF</a>
+        </div>
+      {%- endif -%}
+    </header>
+
+    <div class="post-content e-content" itemprop="articleBody">
+      {{ content }}
+    </div>
+
+    {%- if page.previous or page.next -%}
+      <nav class="post-pagination" aria-label="Navegación entre números">
+        <div class="post-pagination-prev">
+          {%- if page.previous -%}
+            <span class="pagination-label">Edición anterior</span>
+            <a href="{{ page.previous.url | relative_url }}"><span aria-hidden="true">←</span> {{ page.previous.title | escape }}</a>
+          {%- endif -%}
+        </div>
+        <div class="post-pagination-next">
+          {%- if page.next -%}
+            <span class="pagination-label">Siguiente edición</span>
+            <a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} <span aria-hidden="true">→</span></a>
+          {%- endif -%}
+        </div>
+      </nav>
+    {%- endif -%}
+
+    <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+  </article>
+</div>
