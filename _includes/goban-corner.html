@@ -1,0 +1,61 @@
+<div class="goban-artwork" aria-hidden="true">
+  <svg viewBox="0 0 280 280" width="280" height="280" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="kaya-board" cx="35%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="var(--goban-light)" />
+        <stop offset="100%" stop-color="var(--goban-deep)" />
+      </radialGradient>
+      <radialGradient id="stone-black" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#47433d" />
+        <stop offset="55%" stop-color="#1b1916" />
+        <stop offset="100%" stop-color="#0b0a09" />
+      </radialGradient>
+      <radialGradient id="stone-white" cx="35%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="68%" stop-color="#f4efe4" />
+        <stop offset="100%" stop-color="#d8cfbe" />
+      </radialGradient>
+      <filter id="stone-shadow" x="-25%" y="-25%" width="150%" height="150%">
+        <feDropShadow dx="1.5" dy="3" stdDeviation="2.5" flood-color="#14100a" flood-opacity="0.28" />
+      </filter>
+    </defs>
+
+    <!-- Goban corner surface (top-right corner of the board) -->
+    <rect x="0" y="16" width="264" height="264" rx="10" fill="url(#kaya-board)" stroke="var(--goban-edge)" stroke-width="1.5" />
+
+    <!-- Outer corner lines (1-line border at top y=46 and right x=234) -->
+    <g stroke="var(--goban-line)" stroke-width="1.25">
+      <!-- Vertical lines (lines 6..1 from left to right) -->
+      <line x1="34" y1="46" x2="34" y2="280" />
+      <line x1="74" y1="46" x2="74" y2="280" />
+      <line x1="114" y1="46" x2="114" y2="280" />
+      <line x1="154" y1="46" x2="154" y2="280" />
+      <line x1="194" y1="46" x2="194" y2="280" />
+      <line x1="234" y1="46" x2="234" y2="280" stroke-width="2" />
+
+      <!-- Horizontal lines (lines 1..6 from top to bottom) -->
+      <line x1="0" y1="46" x2="234" y2="46" stroke-width="2" />
+      <line x1="0" y1="86" x2="234" y2="86" />
+      <line x1="0" y1="126" x2="234" y2="126" />
+      <line x1="0" y1="166" x2="234" y2="166" />
+      <line x1="0" y1="206" x2="234" y2="206" />
+      <line x1="0" y1="246" x2="234" y2="246" />
+    </g>
+
+    <!-- Hoshi (4-4 star point) at (114, 166) -->
+    <circle cx="114" cy="166" r="3.6" fill="var(--goban-line)" />
+
+    <!-- Classic komoku (3-4) kosumi-tsuke joseki: B 3-4, W 5-3, B 4-3, W 5-4, B 3-6 -->
+    <!-- 1. Black 3-4 (komoku) at (154, 166) -->
+    <circle cx="154" cy="166" r="17.5" fill="url(#stone-black)" filter="url(#stone-shadow)" />
+    <!-- 2. White 5-3 (keima-kakari) at (74, 126) -->
+    <circle cx="74" cy="126" r="17.5" fill="url(#stone-white)" stroke="rgba(40,34,24,0.16)" stroke-width="0.75" filter="url(#stone-shadow)" />
+    <!-- 3. Black 4-3 (kosumi-tsuke) at (114, 126) -->
+    <circle cx="114" cy="126" r="17.5" fill="url(#stone-black)" filter="url(#stone-shadow)" />
+    <!-- 4. White 5-4 (nobi) at (74, 166) -->
+    <circle cx="74" cy="166" r="17.5" fill="url(#stone-white)" stroke="rgba(40,34,24,0.16)" stroke-width="0.75" filter="url(#stone-shadow)" />
+    <!-- 5. Black 3-6 (ikken-tobi) at (154, 246) with subtle last-move marker -->
+    <circle cx="154" cy="246" r="17.5" fill="url(#stone-black)" filter="url(#stone-shadow)" />
+    <circle cx="154" cy="246" r="6" stroke="#e0a956" stroke-width="1.6" />
+  </svg>
+</div>

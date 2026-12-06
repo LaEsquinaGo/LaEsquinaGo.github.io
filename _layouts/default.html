@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'es' }}">
+
+  {%- include head.html -%}
+
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+    {%- include header.html -%}
+
+    <main id="main-content" class="page-content">
+      {{ content }}
+    </main>
+
+    {%- include footer.html -%}
+  </body>
+
+</html>

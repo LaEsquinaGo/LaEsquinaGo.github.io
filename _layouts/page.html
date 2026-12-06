@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<div class="wrapper">
+  <article class="page-article">
+    <header class="post-header">
+      <div class="issue-meta">
+        <span class="stone-dot stone-dot-white" aria-hidden="true"></span>
+        <span class="badge-new">{{ site.title | escape }}</span>
+      </div>
+      <h1 class="post-title">{{ page.title | escape }}</h1>
+    </header>
+
+    <div class="post-content page-prose">
+      {{ content }}
+    </div>
+  </article>
+</div>

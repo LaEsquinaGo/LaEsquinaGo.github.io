@@ -1,0 +1,26 @@
+{%- assign target_post = include.post -%}
+{%- assign excerpt_plain = target_post.excerpt | strip_html | strip -%}
+{%- if excerpt_plain contains "Contenidos de este número:" and target_post.content contains "<li>" -%}
+  {%- assign li_chunks = target_post.content | split: "<li>" -%}
+  {%- assign highlights = "" -%}
+  {%- assign count = 0 -%}
+  {%- for chunk in li_chunks offset: 1 -%}
+    {%- assign item_text = chunk | split: "</li>" | first | strip_html | strip -%}
+    {%- unless item_text == "Editorial" or item_text contains "Contacto" or item_text == "Cierre" or item_text == "" -%}
+      {%- if count < 4 -%}
+        {%- if highlights != "" -%}
+          {%- assign highlights = highlights | append: " · " -%}
+        {%- endif -%}
+        {%- assign highlights = highlights | append: item_text -%}
+        {%- assign count = count | plus: 1 -%}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- if highlights != "" -%}
+    <p class="issue-excerpt">{{ highlights }}…</p>
+  {%- else -%}
+    <div class="issue-excerpt">{{ target_post.excerpt | markdownify }}</div>
+  {%- endif -%}
+{%- elsif target_post.excerpt -%}
+  <div class="issue-excerpt">{{ target_post.excerpt | markdownify }}</div>
+{%- endif -%}

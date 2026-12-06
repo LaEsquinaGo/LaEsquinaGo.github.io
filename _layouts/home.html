@@ -1,0 +1,149 @@
+---
+layout: default
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrapper hero-grid">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Revista de Go en español</p>
+      <h1 id="hero-title" class="hero-title">Desde la esquina del tablero</h1>
+      <p class="hero-lead">
+        Crónicas de torneos, historia del Go en España, entrevistas y partidas comentadas con perspectiva periodística.
+      </p>
+      <div class="hero-actions">
+        {%- if site.posts.size > 0 -%}
+          <a class="btn btn-primary" href="{{ site.posts.first.url | relative_url }}">Leer último número</a>
+        {%- endif -%}
+        <a class="btn btn-secondary" href="{{ "/about/" | relative_url }}">Sobre la revista</a>
+      </div>
+    </div>
+
+    {%- include goban-corner.html -%}
+  </div>
+</section>
+
+<div class="wrapper home-main">
+  {{ content }}
+
+  {%- if site.posts.size > 0 -%}
+    {%- assign latest_post = site.posts.first -%}
+    {%- assign latest_cover = "" -%}
+    {%- if latest_post.content contains '<img src="' -%}
+      {%- assign img_parts = latest_post.content | split: '<img src="' -%}
+      {%- assign latest_cover = img_parts[1] | split: '"' | first -%}
+    {%- endif -%}
+
+    {%- assign latest_pdf = "" -%}
+    {%- if latest_post.content contains 'href="' and latest_post.content contains '.pdf"' -%}
+      {%- assign href_parts = latest_post.content | split: 'href="' -%}
+      {%- for part in href_parts offset: 1 -%}
+        {%- assign candidate = part | split: '"' | first -%}
+        {%- if candidate contains '.pdf' -%}
+          {%- assign latest_pdf = candidate -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+    <section class="featured-section" aria-labelledby="featured-heading">
+      <div class="section-header">
+        <h2 id="featured-heading" class="section-heading">Último número</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+
+      <article class="featured-card">
+        {%- if latest_cover != "" -%}
+          <a class="featured-cover-link" href="{{ latest_post.url | relative_url }}">
+            <img
+              class="featured-cover"
+              src="{{ latest_cover }}"
+              alt="Portada de {{ latest_post.title | escape }}"
+              fetchpriority="high"
+            >
+          </a>
+        {%- endif -%}
+
+        <div class="featured-body">
+          <div class="issue-meta">
+            <span class="stone-dot stone-dot-black" aria-hidden="true"></span>
+            <span class="badge-new">Edición actual</span>
+            <time datetime="{{ latest_post.date | date_to_xmlschema }}">
+              {%- include date-es.html date=latest_post.date -%}
+            </time>
+          </div>
+
+          <h3 class="featured-title">
+            <a href="{{ latest_post.url | relative_url }}">{{ latest_post.title | escape }}</a>
+          </h3>
+
+          {%- include post-excerpt.html post=latest_post -%}
+
+          <div class="featured-actions">
+            <a class="btn btn-primary" href="{{ latest_post.url | relative_url }}">Ver contenidos</a>
+            {%- if latest_pdf != "" -%}
+              <a class="btn btn-secondary" href="{{ latest_pdf }}">Descargar PDF</a>
+            {%- endif -%}
+          </div>
+        </div>
+      </article>
+    </section>
+
+    {%- if site.posts.size > 1 -%}
+      <section class="archive-section" aria-labelledby="archive-heading">
+        <div class="section-header">
+          <h2 id="archive-heading" class="section-heading">{{ page.list_title | default: "Ediciones anteriores" }}</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+
+        <ul class="issue-grid">
+          {%- for post in site.posts offset: 1 -%}
+            {%- assign cover_src = "" -%}
+            {%- if post.content contains '<img src="' -%}
+              {%- assign img_parts = post.content | split: '<img src="' -%}
+              {%- assign cover_src = img_parts[1] | split: '"' | first -%}
+            {%- endif -%}
+            {%- assign stone_color = "black" -%}
+            {%- assign mod = forloop.index0 | modulo: 2 -%}
+            {%- if mod == 1 -%}
+              {%- assign stone_color = "white" -%}
+            {%- endif -%}
+
+            <li class="issue-card">
+              <article class="issue-card-inner">
+                {%- if cover_src != "" -%}
+                  <a class="issue-cover-frame" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+                    <img
+                      class="issue-cover"
+                      src="{{ cover_src }}"
+                      alt=""
+                      loading="lazy"
+                    >
+                  </a>
+                {%- endif -%}
+
+                <div class="issue-card-body">
+                  <div class="issue-meta">
+                    <span class="stone-dot stone-dot-{{ stone_color }}" aria-hidden="true"></span>
+                    <time datetime="{{ post.date | date_to_xmlschema }}">
+                      {%- include date-es.html date=post.date short=true -%}
+                    </time>
+                  </div>
+
+                  <h3 class="issue-title">
+                    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                  </h3>
+
+                  {%- include post-excerpt.html post=post -%}
+
+                  <p class="issue-read-more">
+                    <a href="{{ post.url | relative_url }}">Leer número <span aria-hidden="true">→</span></a>
+                  </p>
+                </div>
+              </article>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </section>
+    {%- endif -%}
+  {%- endif -%}
+</div>

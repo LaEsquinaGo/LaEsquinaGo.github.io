@@ -1,0 +1,30 @@
+<footer class="site-footer">
+  <div class="wrapper">
+    <div class="footer-stone-divider" aria-hidden="true">
+      <span class="stone-dot stone-dot-black"></span>
+      <span class="stone-dot stone-dot-white"></span>
+      <span class="stone-dot stone-dot-black"></span>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-heading">{{ site.title | escape }}</p>
+        <p class="footer-description">{{ site.description | escape }}. Crónicas, entrevistas, historia y partidas comentadas desde la esquina del tablero.</p>
+      </div>
+
+      <div class="footer-links">
+        <h2 class="footer-col-title">Contacto y comunidad</h2>
+        <ul class="footer-list">
+          {%- if site.email -%}
+            <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          {%- endif -%}
+          {%- if site.github_username -%}
+            <li><a href="https://github.com/{{ site.github_username | cgi_escape | escape }}">GitHub ({{ site.github_username | escape }})</a></li>
+          {%- endif -%}
+          <li><a href="{{ "/subscription/" | relative_url }}">Suscribirse a la revista</a></li>
+          <li><a href="{{ "/feed.xml" | relative_url }}">Fuente RSS</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
