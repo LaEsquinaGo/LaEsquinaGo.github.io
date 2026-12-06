@@ -45,9 +45,7 @@ fi
     echo "---"
     echo ""
     echo "Contenidos de este número:"
-    echo ""
     # Extract content, remove page numbers (e.g., " p3"), and format as bullet points
-    # Added filters to remove lines that are just numbers or empty after processing
     grep -v "Tabla de contenido" "$POST_FILENAME.tmp" | \
     sed 's/ p[0-9]*//g' | \
     grep -v '^$' | \
